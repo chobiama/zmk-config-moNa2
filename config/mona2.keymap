@@ -115,6 +115,14 @@
             ccw-binding = <&kp C_VOLUME_DOWN>;
         };
 
+        // タップで Q、2 回タップで Esc（LiNEA40 と同じ）
+        q_esc: q_esc {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp Q>, <&kp ESC>;
+        };
+
         // ---- JIS (OS のキーボード設定が日本語配列の Windows) 用 ----
         // 通常時と Shift 時で US 配列と違う記号になるキーを mod-morph で分ける
 
@@ -172,15 +180,14 @@
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
 
-        // 長押しでレイヤー、タップで JIS の ; :（&lt と同じ設定）
+        // 長押しでレイヤー、タップで JIS の ; :（LiNEA40 と同じ設定）
         // 使い方: &lt_jis_semi <レイヤー> 0
         lt_jis_semi: lt_jis_semi {
             compatible = "zmk,behavior-hold-tap";
             display-name = "LT JIS ; :";
             #binding-cells = <2>;
-            flavor = "balanced";
+            flavor = "tap-preferred";
             tapping-term-ms = <200>;
-            quick-tap-ms = <300>;
             bindings = <&mo>, <&jis_semi>;
         };
     };
@@ -190,7 +197,7 @@
 
         WIN {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R           &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
+&q_esc            &kp W         &kp E         &kp R           &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A             &kp S         &kp D         &kp F           &kp G                       &kp SQT          &kp H        &kp J  &kp K      &kp L    &mt RIGHT_SHIFT MINUS
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V           &kp B        &kp F2         &lt 8 SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp LANGUAGE_2  &lt 6 LANG1  &lt 1 SPACE    &kp BACKSPACE    &lt 7 ENTER                             &kp RIGHT_ALT
@@ -212,7 +219,7 @@
 
         MAC {
             bindings = <
-&kp Q      &kp W         &kp E                    &kp R   &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
+&q_esc     &kp W         &kp E                    &kp R   &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A      &kp S         &kp D                    &kp F   &kp G                       &kp SQT          &kp H        &kp J  &kp K      &kp L    &mt RIGHT_SHIFT MINUS
 &kp Z      &kp X         &kp C                    &kp V   &kp B        &kp F14        &lt 8 SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL  &kp LEFT_WIN  &mt LANGUAGE_2 LEFT_ALT  &trans  &lt 6 ENTER  &lt 1 SPACE    &kp BACKSPACE    &lt 7 SPACE                             &kp ESCAPE
@@ -234,7 +241,7 @@
 
         IPAD {
             bindings = <
-&kp Q      &kp W         &kp E                    &kp R   &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
+&q_esc     &kp W         &kp E                    &kp R   &kp T                                        &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A      &kp S         &kp D                    &kp F   &kp G                       &kp SQT          &kp H        &kp J  &kp K      &kp L    &mt RIGHT_SHIFT MINUS
 &kp Z      &kp X         &kp C                    &kp V   &kp B        &kp F14        &lt 8 SEMICOLON  &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL  &kp LEFT_WIN  &mt LANGUAGE_2 LEFT_ALT  &trans  &lt 6 ENTER  &lt 1 SPACE    &kp BACKSPACE    &lt 7 SPACE                             &kp ESCAPE
@@ -292,7 +299,7 @@
         // （このキーを Shift と押すと JIS では = になる。_ は SymNum_JIS の - を Shift と押して出す）
         WIN_JIS {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                                                                    &trans  &trans  &trans  &trans  &trans
+&q_esc  &trans  &trans  &trans  &trans                                                                    &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans                                      &jis_sqt                      &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans                &trans                &lt_jis_semi WIRELESS 0       &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &lt SYMNUM_JIS LANG1  &trans                &trans                        &trans                                  &trans
