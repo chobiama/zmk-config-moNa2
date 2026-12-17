@@ -18,9 +18,3 @@ include:
     shield: settings_reset
     artifact-name: settings-reset-xiao_ble
 
-  # 一時的なデバッグ用（トラックボール調査）。USB ログを出す右手
-  - board: xiao_ble//zmk
-    shield: mona2_r rgbled_adapter
-    snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_PMW3610_LOG_LEVEL_DBG=y -DCONFIG_INPUT_LOG_LEVEL_DBG=y
-    artifact-name: mona2-right-debug-xiao_ble
