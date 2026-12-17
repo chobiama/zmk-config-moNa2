@@ -1,7 +1,7 @@
 layout: {zmk_keyboard: mona2}
 layers:
   '0':
-  - Q
+  - '&q_esc'
   - W
   - E
   - R
@@ -87,7 +87,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   '2':
-  - Q
+  - '&q_esc'
   - W
   - E
   - R
@@ -173,7 +173,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   '4':
-  - Q
+  - '&q_esc'
   - W
   - E
   - R
@@ -388,7 +388,7 @@ layers:
   - '&studio_unlock'
   - BT CLR ALL
   '9':
-  - {t: ▽, type: trans}
+  - '&q_esc'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
