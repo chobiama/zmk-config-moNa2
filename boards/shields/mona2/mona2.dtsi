@@ -1,6 +1,4 @@
 #include <dt-bindings/zmk/matrix_transform.h>
-#include <input/processors.dtsi>
-#include <dt-bindings/zmk/input_transform.h>
 #include <physical_layouts.dtsi>
 
 / {
@@ -10,7 +8,7 @@
 
     physical_layout0: physical_layout_0 {
         compatible = "zmk,physical-layout";
-        display-name = "default_layout";
+        display-name = "moNa2";
 
         kscan = <&kscan0>;
         transform = <&default_transform>;
@@ -73,9 +71,8 @@
         >;
     };
     
-    kscan0: kscan {
+    kscan0: kscan0 {
         compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
         diode-direction = "col2row";
             row-gpios
                 = <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
@@ -85,15 +82,9 @@
                 ;
     };
 
-    //right hand trackball
-    trackball_central_listener: trackball_central_listener {
+    trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         status = "disabled";
-        input-processors = 
-            <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>;         //Y軸反転
-            //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
-            //<&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
-            //<&zip_temp_layer 5 500>;                            //オートマウスレイヤーの選択
     };
 
     left_encoder: encoder_left {
@@ -104,14 +95,37 @@
         status = "disabled";
     };
 
-    right_encoder: encoder_right {
-        status = "disabled";
-    };
-
     sensors: sensors {
         compatible = "zmk,keymap-sensors";
-        sensors = <&left_encoder &right_encoder>;
+        sensors = <&left_encoder>;
         triggers-per-rotation = <10>;
+    };
+
+    // DYA Studio のプレビュー表示用（座標は 1 キー = 100、左上基準。x / y は外接正方形の左上）
+    // 右手の最下段、キーのない x=900〜1200 の中央（中心 1050, 350）
+    trackball0: trackball0 {
+        compatible = "cormoran,physical-layout-trackball";
+        display-name = "Trackball";
+        size = <120>;
+        x = <990>;
+        y = <290>;
+
+        linked-device-identifiers = "trackball_sensor", "trackball_button";
+        linked-subsystems = "zmk__trackball", "zmk__pointing_buttons";
+    };
+
+    rotary_encoders0: rotary_encoders0 {
+        compatible = "cormoran,physical-layout-rotary-encoders";
+        display-name = "Rotary Encoders";
+        encoders = <&encoder0>;
+    };
+
+    // 左手の内側、XIAO の左下（中心 550, 150）
+    encoder0: encoder0 {
+        compatible = "cormoran,physical-layout-rotary-encoder";
+        size = <100>;
+        x = <500>;
+        y = <100>;
     };
 
 };

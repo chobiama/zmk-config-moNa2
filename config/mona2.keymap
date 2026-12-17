@@ -2,13 +2,23 @@
 #include <dt-bindings/zmk/input_transform.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
+#include <behaviors/runtime-sensor-rotate.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
-#define MOUSE 5
-#define SCROLL 6
+#define WIN 0
+#define WIN_SUB 1
+#define MAC 2
+#define MAC_SUB 3
+#define IPAD 4
+#define IPAD_SUB 5
+#define SYMNUM 6
+#define FUNC 7
+#define WIRELESS 8
+#define WIN_JIS 9
+#define SYMNUM_JIS 10
 
 &mt {
     flavor = "balanced";
@@ -70,41 +80,108 @@
         };
     };
 
-    macros {
-        to_layer_0: to_layer_0 {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_LAYER_0";
-        };
-    };
-
     behaviors {
-        lt_to_layer_0: lt_to_layer_0 {
+        // エンコーダー（DYA Studio から割り当てを変更できる runtime sensor rotate）
+        // cw / ccw は旧 &scroll_up_down などと同じ向き。Studio で設定するとそちらが優先される
+        rsr_scroll_ud: rsr_scroll_ud {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
+            cw-binding = <&msc SCRL_UP>;
+            ccw-binding = <&msc SCRL_DOWN>;
+        };
+
+        rsr_scroll_lr: rsr_scroll_lr {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <20>;
+            cw-binding = <&msc SCRL_LEFT>;
+            ccw-binding = <&msc SCRL_RIGHT>;
+        };
+
+        rsr_arrow_lr: rsr_arrow_lr {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp LEFT_ARROW>;
+            ccw-binding = <&kp RIGHT_ARROW>;
+        };
+
+        rsr_vol: rsr_vol {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <5>;
+            cw-binding = <&kp C_VOLUME_UP>;
+            ccw-binding = <&kp C_VOLUME_DOWN>;
+        };
+
+        // ---- JIS (OS のキーボード設定が日本語配列の Windows) 用 ----
+        // 通常時と Shift 時で US 配列と違う記号になるキーを mod-morph で分ける
+
+        // ; と :
+        jis_semi: jis_semi {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS ; :";
+            #binding-cells = <0>;
+            bindings = <&kp SEMICOLON>, <&kp SINGLE_QUOTE>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // ' と "
+        jis_sqt: jis_sqt {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS ' \"";
+            #binding-cells = <0>;
+            bindings = <&kp LS(NUMBER_7)>, <&kp LS(NUMBER_2)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // ` と ~
+        jis_grave: jis_grave {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS ` ~";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LEFT_BRACKET)>, <&kp LS(EQUAL)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // - と _
+        jis_minus: jis_minus {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS - _";
+            #binding-cells = <0>;
+            bindings = <&kp MINUS>, <&kp LS(INT1)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // = と +
+        jis_equal: jis_equal {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS = +";
+            #binding-cells = <0>;
+            bindings = <&kp LS(MINUS)>, <&kp LS(SEMICOLON)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // \ と |
+        jis_bslh: jis_bslh {
+            compatible = "zmk,behavior-mod-morph";
+            display-name = "JIS \\ |";
+            #binding-cells = <0>;
+            bindings = <&kp INT1>, <&kp LS(INT3)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // 長押しでレイヤー、タップで JIS の ; :（&lt と同じ設定）
+        // 使い方: &lt_jis_semi <レイヤー> 0
+        lt_jis_semi: lt_jis_semi {
             compatible = "zmk,behavior-hold-tap";
-            label = "LAYER_TAP_TO_0";
-            bindings = <&mo>, <&to_layer_0>;
-
+            display-name = "LT JIS ; :";
             #binding-cells = <2>;
+            flavor = "balanced";
             tapping-term-ms = <200>;
-        };
-
-        scroll_up_down: mouse_wheel_up_down {
-            compatible = "zmk,behavior-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
-
-            tap-ms = <20>;
-            label = "scroll_up_down";
-        };
-
-        scroll_right_left: mouse_wheel_right_left {
-            compatible = "zmk,behavior-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
-
-            tap-ms = <20>;
-            label = "scroll_right_left";
+            quick-tap-ms = <300>;
+            bindings = <&mo>, <&jis_semi>;
         };
     };
 
@@ -119,7 +196,7 @@
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &kp LANGUAGE_2  &lt 6 LANG1  &lt 1 SPACE    &kp BACKSPACE    &lt 7 ENTER                             &kp RIGHT_ALT
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll_ud>;
         };
 
         WIN_SUB {
@@ -130,7 +207,7 @@
 &kp LCTRL       &trans                  &trans         &trans                   &trans          &trans    &trans  &trans                                                               &trans
             >;
 
-            sensor-bindings = <&scroll_right_left>;
+            sensor-bindings = <&rsr_scroll_lr>;
         };
 
         MAC {
@@ -141,7 +218,7 @@
 &kp LCTRL  &kp LEFT_WIN  &mt LANGUAGE_2 LEFT_ALT  &trans  &lt 6 ENTER  &lt 1 SPACE    &kp BACKSPACE    &lt 7 SPACE                             &kp ESCAPE
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll_ud>;
         };
 
         MAC_SUB {
@@ -152,7 +229,7 @@
 &kp LCTRL       &trans                  &trans         &trans                   &trans          &trans    &trans  &trans                                                               &trans
             >;
 
-            sensor-bindings = <&scroll_right_left>;
+            sensor-bindings = <&rsr_scroll_lr>;
         };
 
         IPAD {
@@ -163,7 +240,7 @@
 &kp LCTRL  &kp LEFT_WIN  &mt LANGUAGE_2 LEFT_ALT  &trans  &lt 6 ENTER  &lt 1 SPACE    &kp BACKSPACE    &lt 7 SPACE                             &kp ESCAPE
             >;
 
-            sensor-bindings = <&scroll_up_down>;
+            sensor-bindings = <&rsr_scroll_ud>;
         };
 
         IPAD_SUB {
@@ -174,7 +251,7 @@
 &kp LCTRL       &trans                  &trans         &trans                   &trans          &trans    &trans  &trans                                                               &trans
             >;
 
-            sensor-bindings = <&scroll_right_left>;
+            sensor-bindings = <&rsr_scroll_lr>;
         };
 
         SYMNUM {
@@ -185,7 +262,7 @@
 &kp NON_US_BACKSLASH  &kp PIPE         &trans        &trans                &trans                 &trans    &kp BACKSPACE  &kp EQUAL                                            &kp ESCAPE
             >;
 
-            sensor-bindings = <&inc_dec_kp LEFT_ARROW RIGHT_ARROW>;
+            sensor-bindings = <&rsr_arrow_lr>;
         };
 
         FUNC {
@@ -196,18 +273,56 @@
 &kp LCTRL       &trans          &trans          &trans           &trans      &trans    &trans  &trans                                                        &kp PAGE_DOWN
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&rsr_vol>;
         };
 
         WIRELESS {
             bindings = <
 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                         &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans        &trans        &trans        &trans        &trans                  &trans       &to 0           &to 0         &to 2         &trans        &trans
+&trans        &trans        &trans        &trans        &trans                  &trans       &to 0           &to 0         &to 2         &to WIN_JIS   &trans
 &trans        &trans        &trans        &trans        &trans        &trans    &trans       &trans          &trans        &trans        &trans        &bt BT_CLR
 &trans        &trans        &trans        &trans        &trans        &trans    &bootloader  &studio_unlock                                            &bt BT_CLR_ALL
             >;
 
-            sensor-bindings = <&inc_dec_kp LEFT_ARROW RIGHT_ARROW>;
+            sensor-bindings = <&rsr_arrow_lr>;
         };
+
+        // Win の上に重ねる差分レイヤー。JIS で変わるキー以外は &trans で Win (0) に落とす。
+        // 右手 2 段目右端の &mt RSHIFT MINUS は Func の End / Win_sub の Win+↑ を隠さないよう &trans のまま
+        // （このキーを Shift と押すと JIS では = になる。_ は SymNum_JIS の - を Shift と押して出す）
+        WIN_JIS {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                                                                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                                      &jis_sqt                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                &trans                &lt_jis_semi WIRELESS 0       &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &lt SYMNUM_JIS LANG1  &trans                &trans                        &trans                                  &trans
+            >;
+
+            sensor-bindings = <&rsr_trans>;
+        };
+
+        // SymNum の JIS 版（記号を JIS 配列の位置のキーコードに置き換え）
+        SYMNUM_JIS {
+            bindings = <
+&jis_grave     &kp EXCLAMATION   &kp QUESTION  &kp RIGHT_BRACKET      &kp NON_US_HASH                                   &kp SLASH  &kp N7        &kp N8        &kp N9        &kp LS(SINGLE_QUOTE)
+&kp LS(EQUAL)  &kp LS(NUMBER_6)  &kp HASH      &kp LS(RIGHT_BRACKET)  &kp LS(NON_US_HASH)                &kp COMMA      &trans     &kp NUMBER_4  &kp N5        &kp NUMBER_6  &jis_minus
+&kp DOLLAR     &kp LEFT_BRACKET  &kp PERCENT   &kp LS(NUMBER_8)       &kp LS(NUMBER_9)     &trans        &kp PERIOD     &kp N0     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp LS(SEMICOLON)
+&jis_bslh      &kp LS(INT3)      &trans        &trans                 &trans               &trans        &kp BACKSPACE  &jis_equal                                           &kp ESCAPE
+            >;
+
+            sensor-bindings = <&rsr_arrow_lr>;
+        };
+    };
+};
+
+// トラックボール：レイヤー 3 (MAC_SUB) ではスクロールにする（旧 mona2_r.overlay の scroller と同じ）
+&trackball_listener {
+    scroller {
+        layers = <MAC_SUB>;
+        input-processors =
+            <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       // X 軸反転
+            <&zip_xy_to_scroll_mapper>,                         // スクロールモードに変更
+            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   // スクロールの X 軸反転
+            <&zip_scroll_scaler 1 5>;                           // スクロール量を 1/5 倍
     };
 };
