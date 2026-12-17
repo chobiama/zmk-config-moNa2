@@ -1,6 +1,6 @@
 layout: {zmk_keyboard: mona2}
 layers:
-  WIN:
+  '0':
   - Q
   - W
   - E
@@ -28,7 +28,7 @@ layers:
   - V
   - B
   - F2
-  - {t: ;, h: WIRELESS}
+  - {t: ;, h: '8'}
   - N
   - M
   - ','
@@ -38,12 +38,12 @@ layers:
   - LEFT WIN
   - LEFT ALT
   - LANGUAGE 2
-  - {t: LANG1, h: SYMNUM}
-  - {t: SPACE, h: WIN_SUB}
+  - {t: LANG1, h: '6'}
+  - {t: SPACE, h: '1'}
   - BACKSPACE
-  - {t: ENTER, h: FUNC}
+  - {t: ENTER, h: '7'}
   - RIGHT ALT
-  WIN_SUB:
+  '1':
   - {t: ▽, type: trans}
   - Ctl+Sft+TAB
   - Gui+TAB
@@ -86,7 +86,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  MAC:
+  '2':
   - Q
   - W
   - E
@@ -114,7 +114,7 @@ layers:
   - V
   - B
   - F14
-  - {t: ;, h: WIRELESS}
+  - {t: ;, h: '8'}
   - N
   - M
   - ','
@@ -124,12 +124,12 @@ layers:
   - LEFT WIN
   - {t: LEFT ALT, h: LANGUAGE 2}
   - {t: ▽, type: trans}
-  - {t: ENTER, h: SYMNUM}
-  - {t: SPACE, h: WIN_SUB}
+  - {t: ENTER, h: '6'}
+  - {t: SPACE, h: '1'}
   - BACKSPACE
-  - {t: SPACE, h: FUNC}
+  - {t: SPACE, h: '7'}
   - ESCAPE
-  MAC_SUB:
+  '3':
   - {t: ▽, type: trans}
   - Ctl+Sft+TAB
   - Gui+TAB
@@ -172,7 +172,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  IPAD:
+  '4':
   - Q
   - W
   - E
@@ -200,7 +200,7 @@ layers:
   - V
   - B
   - F14
-  - {t: ;, h: WIRELESS}
+  - {t: ;, h: '8'}
   - N
   - M
   - ','
@@ -210,12 +210,12 @@ layers:
   - LEFT WIN
   - {t: LEFT ALT, h: LANGUAGE 2}
   - {t: ▽, type: trans}
-  - {t: ENTER, h: SYMNUM}
-  - {t: SPACE, h: WIN_SUB}
+  - {t: ENTER, h: '6'}
+  - {t: SPACE, h: '1'}
   - BACKSPACE
-  - {t: SPACE, h: FUNC}
+  - {t: SPACE, h: '7'}
   - ESCAPE
-  IPAD_SUB:
+  '5':
   - {t: ▽, type: trans}
   - Ctl+Sft+TAB
   - Gui+TAB
@@ -258,7 +258,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  SYMNUM:
+  '6':
   - '`'
   - '!'
   - '?'
@@ -301,7 +301,7 @@ layers:
   - BACKSPACE
   - '='
   - ESCAPE
-  FUNC:
+  '7':
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -344,7 +344,7 @@ layers:
   - {t: ▽, type: trans}
   - {type: held}
   - PAGE DOWN
-  WIRELESS:
+  '8':
   - {t: BT, h: '0'}
   - {t: BT, h: '1'}
   - {t: BT, h: '2'}
@@ -361,10 +361,10 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: WIN, h: toggle}
-  - {t: WIN, h: toggle}
-  - {t: MAC, h: toggle}
-  - {t: ▽, type: trans}
+  - {t: '0', h: toggle}
+  - {t: '0', h: toggle}
+  - {t: '2', h: toggle}
+  - {t: '9', h: toggle}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -387,6 +387,92 @@ layers:
   - '&bootloader'
   - '&studio_unlock'
   - BT CLR ALL
+  '9':
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: Sft+7, s: Sft+2}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ;, h: '8', s: ''''}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: LANG1, h: '10'}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  '10':
+  - {t: 'Sft+[', s: Sft+=}
+  - '!'
+  - '?'
+  - ']'
+  - '#'
+  - /
+  - '7'
+  - '8'
+  - '9'
+  - Sft+'
+  - Sft+=
+  - Sft+6
+  - '#'
+  - Sft+]
+  - Sft+#
+  - ','
+  - {t: ▽, type: trans}
+  - '4'
+  - '5'
+  - '6'
+  - {t: '-', s: Sft+INT1}
+  - $
+  - '['
+  - '%'
+  - Sft+8
+  - Sft+9
+  - {t: ▽, type: trans}
+  - .
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - Sft+;
+  - {t: INT1, s: Sft+INT3}
+  - Sft+INT3
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - BACKSPACE
+  - {t: Sft+-, s: Sft+;}
+  - ESCAPE
 combos:
 - p: [39, 38]
   k: ESCAPE
